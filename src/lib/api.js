@@ -1,4 +1,5 @@
-const BASE = import.meta.env.VITE_API_URL ?? "http://localhost:8080/v1";
+// Fallback is the hosted API; set VITE_API_URL (e.g. in .env.local) to use a local backend. `||` so an empty build arg also falls back.
+const BASE = import.meta.env.VITE_API_URL || "https://reside-server.onrender.com/v1";
 const KEY = "residebase.session";
 
 export const session = {

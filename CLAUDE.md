@@ -21,7 +21,7 @@ React 19 (JSX, no TypeScript), Vite 8, Tailwind CSS v4 (`@tailwindcss/vite`, no 
 - Routing: `react-router` (v7, import from `"react-router"`). Routes are generated in `src/App.jsx` from `navSections` in `src/data/buyer.js`; add a page by creating it in `src/pages/` and registering it in the `built` map in `App.jsx` (unbuilt routes render `ComingSoon`). `BuyerLayout` is the shared shell (renders `<Outlet />`).
 - Shared primitives (`Card`, `Pill`, `Field`, `PrimaryButton`) live in `src/components/ui.jsx`; reuse them. Cream/gold rows use `bg-cream border-gold`.
 - Icons: `lucide-react` — no emoji.
-- Data layer: `src/lib/api.js` (`api(path, {method, body, auth})` → `{data, meta}`; adds bearer token, refreshes once on 401, throws `ApiError`) and `src/lib/auth.jsx` (`AuthProvider`/`useAuth`: `login`, `register`, `logout`, `user`; session in localStorage). Base URL from `VITE_API_URL` (see `.env.example`, default `http://localhost:8080/v1`). Server envelope is `{status, message, data, meta?}`. Backend CORS allows `http://localhost:5173` (Vite default port) — keep dev on 5173.
+- Data layer: `src/lib/api.js` (`api(path, {method, body, auth})` → `{data, meta}`; adds bearer token, refreshes once on 401, throws `ApiError`) and `src/lib/auth.jsx` (`AuthProvider`/`useAuth`: `login`, `register`, `logout`, `user`; session in localStorage). Base URL from `VITE_API_URL` (see `.env.example`; falls back to `https://reside-server.onrender.com/v1` when unset, so copy `.env.example` to `.env.local` to use a local backend). Server envelope is `{status, message, data, meta?}`. Backend CORS allows `http://localhost:5173` (Vite default port) — keep dev on 5173.
 - All app routes except `/login` and `/register` sit behind `RequireAuth`.
 - Pages not yet wired still use mock data from `src/data/`.
 
@@ -90,7 +90,7 @@ See `REVIEW.md` for the full list of what is wired, deviations and open items. S
 ## Running the full stack locally
 
 1. Backend + seeded DB (from `../residebase-server`): `npm run db:up && npm run db:seed && npm run dev:local` (details in its README "Local database").
-2. Frontend: `pnpm dev` — must be on **port 5173** (backend CORS). `VITE_API_URL` defaults to `http://localhost:8080/v1`.
+2. Frontend: `pnpm dev` — must be on **port 5173** (backend CORS). `VITE_API_URL` must be set to `http://localhost:8080/v1` (copy `.env.example` to `.env.local`); unset falls back to the hosted API.
 3. Log in as `buyer@example.com` / `Password123!`.
 Never point local testing at the hosted database. Don't test with Playwright `page.route` mocks in a persistent browser profile without clearing them/`localStorage` afterwards — stale mocks and sessions persist between runs.
 
