@@ -7,3 +7,62 @@
   /* --font-"inter", sans-serif; */
 }
 
+
+@theme {
+  --color-brand: #453400;        /* sidebar / header olive-brown */
+  --color-brand-ink: #f5ecd2;    /* text on brand */
+  --color-surface: #f3f3f3;      /* page background */
+  --color-positive: #0a5a2e;     /* stat sub-text green */
+  --color-danger: #e5391f;
+  --font-inter: "Inter", sans-serif;
+}
+
+@theme {
+  --color-cream: #fdf8ec;        /* highlighted list rows */
+  --color-gold: #dcc58a;         /* border on cream rows */
+}
+
+@theme {
+  --color-brand-accent: #6b4200; /* secondary brown button */
+}
+
+@theme {
+  --color-gold-dark: #8f5800;    /* highlighted bars, "Available" text */
+}
+
+/* Tenant app (Tenant Dashboard design) uses a navy palette: override the brand tokens inside this wrapper. */
+.theme-tenant {
+  --color-brand: #0b3a75;
+  --color-brand-ink: #dbe6f5;
+  --color-brand-accent: #1a5bb0;
+  --color-cream: #f1f5fb;
+  --color-gold: #c3d3ea;
+  --color-gold-dark: #0b3a75;
+}
+
+.theme-landlord {
+  --color-brand: #045233;
+  --color-brand-ink: #d6ebe0;
+  --color-brand-accent: #0a7a4b;
+  --color-cream: #f2f7f4;
+  --color-gold: #bfdccb;
+  --color-gold-dark: #045233;
+}
+
+.theme-seller {
+  --color-brand: #111111;
+  --color-brand-ink: #d9d9d9;
+  --color-brand-accent: #2b2b2b;
+  --color-cream: #f7f4ee;
+  --color-gold: #e5dccb;
+  --color-gold-dark: #111111;
+}
+
+.theme-agent {
+  --color-brand: #044541;
+  --color-brand-ink: #cfe6e4;
+  --color-brand-accent: #0a6a63;
+  --color-cream: #f3f8f7;
+  --color-gold: #bcd9d6;
+  --color-gold-dark: #044541;
+}
