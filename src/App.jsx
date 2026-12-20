@@ -21,6 +21,10 @@ import KycStatus from './pages/KycStatus'
 import { AuthProvider } from './lib/auth'
 import RequireAuth from './components/RequireAuth'
 import Auth from './pages/Auth'
+import Landing from './pages/Landing'
+import Privacy from './pages/legal/Privacy'
+import Terms from './pages/legal/Terms'
+import NotFound from './pages/NotFound'
 import ComingSoon from './pages/ComingSoon'
 import TenantLayout from './layouts/TenantLayout'
 import TenantDashboard from './pages/tenant/Dashboard'
@@ -69,10 +73,6 @@ import SMedia from './pages/seller/Media'
 import SDocuments from './pages/seller/Documents'
 import STour from './pages/seller/Tour'
 import SSold from './pages/seller/Sold'
-import { homeFor } from './lib/roles'
-import { useAuth } from './lib/auth'
-
-const Landing = () => <Navigate to={homeFor(useAuth().user?.role)} replace />
 
 const tenantPages = {
   payments: ['Payments', TenantPayments], lease: ['Lease', TenantLease], maintenance: ['Maintenance', TenantMaintenance],
@@ -86,11 +86,14 @@ function App() {
     <BrowserRouter>
       <AuthProvider>
       <Routes>
+        <Route index element={<Landing />} />
+        <Route path="/privacy" element={<Privacy />} />
+        <Route path="/terms" element={<Terms />} />
         <Route path="/login" element={<Auth mode="login" />} />
-        <Route path="/register" element={<Auth mode="register" />} />
+        <Route path="/signup" element={<Auth mode="register" />} />
+        <Route path="/register" element={<Navigate to="/signup" replace />} />
         <Route element={<RequireAuth />}>
         <Route element={<BuyerLayout />}>
-          <Route index element={<Landing />} />
           {navSections.flatMap((s) => s.items).map(({ to, label }) => {
             const Page = built[to]
             return <Route key={to} path={to} element={Page ? <Page /> : <ComingSoon title={label} />} />
@@ -154,6 +157,7 @@ function App() {
           <Route path="status" element={<KycStatus />} />
         </Route>
         </Route>
+        <Route path="*" element={<NotFound />} />
       </Routes>
       </AuthProvider>
     </BrowserRouter>
