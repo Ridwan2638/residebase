@@ -18,6 +18,10 @@
 }
 
 @theme {
+  --color-sun: #e8a33d;          /* warm highlight used on the landing page */
+}
+
+@theme {
   --color-cream: #fdf8ec;        /* highlighted list rows */
   --color-gold: #dcc58a;         /* border on cream rows */
 }
@@ -65,4 +69,28 @@
   --color-cream: #f3f8f7;
   --color-gold: #bcd9d6;
   --color-gold-dark: #044541;
+}
+
+/* Landing page motion. Everything is disabled under prefers-reduced-motion. */
+@keyframes rb-rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes rb-drift { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes rb-settle { from { transform: scale(1.12); } to { transform: scale(1); } }
+@keyframes rb-slow-pan { from { transform: scale(1.04) translateX(0); } to { transform: scale(1.1) translateX(-2%); } }
+@keyframes rb-marquee { to { transform: translateX(-50%); } }
+@keyframes rb-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes rb-pulse { 0% { box-shadow: 0 0 0 0 rgb(232 163 61 / 0.55); } 100% { box-shadow: 0 0 0 12px rgb(232 163 61 / 0); } }
+.rb-reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0ms); }
+.rb-reveal.is-in { opacity: 1; transform: none; }
+.rb-rise { animation: rb-rise .8s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--d, 0ms); }
+.rb-drift { animation: rb-drift 6s ease-in-out infinite; animation-delay: var(--d, 0ms); }
+.rb-settle { animation: rb-settle 2.4s cubic-bezier(.2,.7,.2,1) both; }
+.rb-pan { animation: rb-slow-pan 22s ease-in-out infinite alternate; }
+.rb-marquee { animation: rb-marquee 38s linear infinite; }
+.rb-progress { transform-origin: left; animation: rb-progress var(--dur, 6s) linear forwards; }
+.rb-progress.is-paused { animation-play-state: paused; }
+.rb-pulse { animation: rb-pulse 2s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .rb-reveal { opacity: 1; transform: none; transition: none; }
+  .rb-rise, .rb-drift, .rb-settle, .rb-pan, .rb-marquee, .rb-pulse { animation: none; }
+  .rb-progress { animation: none; transform: none; }
 }
