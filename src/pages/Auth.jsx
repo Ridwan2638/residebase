@@ -50,7 +50,7 @@ const Auth = ({ mode }) => {
         <div className="flex flex-col p-6 tablet:p-10">
           <div className="mx-auto flex w-full max-w-xs rounded-full bg-cream p-1.5">
             <Link to="/login" className={tab(isLogin)}>Login</Link>
-            <Link to="/register" className={tab(!isLogin)}>Create Account</Link>
+            <Link to="/signup" className={tab(!isLogin)}>Create Account</Link>
           </div>
 
           <form onSubmit={submit} className="mt-8 flex flex-1 flex-col gap-4">
@@ -72,11 +72,15 @@ const Auth = ({ mode }) => {
             </button>
             <p className="text-center text-xs font-semibold">or</p>
             <Social label="Google" />
-            <Social label="Facebook" />
 
+            {!isLogin && (
+              <p className="text-center text-[11px] text-neutral-500">
+                By creating an account you agree to our <Link to="/terms" className="underline">Terms</Link> and <Link to="/privacy" className="underline">Privacy Policy</Link>.
+              </p>
+            )}
             <p className="mt-auto pt-6 text-center text-[11px] text-neutral-600">
               {isLogin ? "Don't have an account? " : "Already have an account? "}
-              <Link to={isLogin ? "/register" : "/login"} className="font-semibold text-black">{isLogin ? "Create account" : "Sign in"}</Link>
+              <Link to={isLogin ? "/signup" : "/login"} className="font-semibold text-black">{isLogin ? "Create account" : "Sign in"}</Link>
             </p>
           </form>
         </div>

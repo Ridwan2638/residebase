@@ -22,7 +22,8 @@ React 19 (JSX, no TypeScript), Vite 8, Tailwind CSS v4 (`@tailwindcss/vite`, no 
 - Shared primitives (`Card`, `Pill`, `Field`, `PrimaryButton`) live in `src/components/ui.jsx`; reuse them. Cream/gold rows use `bg-cream border-gold`.
 - Icons: `lucide-react` — no emoji.
 - Data layer: `src/lib/api.js` (`api(path, {method, body, auth})` → `{data, meta}`; adds bearer token, refreshes once on 401, throws `ApiError`) and `src/lib/auth.jsx` (`AuthProvider`/`useAuth`: `login`, `register`, `logout`, `user`; session in localStorage). Base URL from `VITE_API_URL` (see `.env.example`; falls back to `https://reside-server.onrender.com/v1` when unset, so copy `.env.example` to `.env.local` to use a local backend). Server envelope is `{status, message, data, meta?}`. Backend CORS allows `http://localhost:5173` (Vite default port) — keep dev on 5173.
-- All app routes except `/login` and `/register` sit behind `RequireAuth`.
+- Public routes: `/` (marketing `Landing`; shows "Open dashboard" when signed in), `/login`, `/signup` (`/register` redirects to it), `/privacy`, `/terms` (draft legal text, needs lawyer review), `*` → `NotFound`. Everything else sits behind `RequireAuth`. Shared public header/footer: `components/SiteChrome.jsx`; per-page title/canonical via `useSeo` (`lib/seo.js`).
+- SEO: `index.html` holds the OpenGraph/Twitter/JSON-LD tags; `vite.config.js` fills `__SITE_URL__` and emits `robots.txt` + `sitemap.xml` from `VITE_SITE_URL` (Docker build arg; falls back to `https://residebase.com`). Add new public routes to `publicPaths` there, and new login-only routes to `privatePaths`. `public/og-image.png` is 1200x630.
 - Pages not yet wired still use mock data from `src/data/`.
 
 ## Design source
@@ -64,7 +65,7 @@ Verified in a browser at 1440px: Area Safety, Escrow, Inspection & Tour, Co Owne
 - Mobile headers on Escrow, Co Ownership, Package, Growth say "Wallet" in Figma — assumed leftover text; we show the greeting everywhere.
 - Figma sidebar labels have typos ("PROPERTOES", "Inspection &Tour"); we use corrected text.
 
-`/login`, `/register` — Auth page (Tenants Onboarding group in the PNG), **wired** to `/auth/login` and `/auth/register` (role defaults to tenant). Google/Facebook buttons are disabled (backend OAuth routes are stubs). Verified in a browser against the real API + local test DB (login → saved properties → remove favourite).
+`/login`, `/signup` — Auth page (Tenants Onboarding group in the PNG), **wired** to `/auth/login` and `/auth/register` (role defaults to tenant). The Google button is disabled (backend OAuth routes are stubs). Verified in a browser against the real API + local test DB (login → saved properties → remove favourite).
 
 ### KYC (wired, design leads)
 Figma form is kept as-is; fields map to the backend like so: name/phone → `PUT /users/me` (email read-only, from account); employer/job title/income → `PUT /users/me/employment` (monthly ₦ income bucketed to `incomeRange` in `src/lib/kyc.js`); Document Number → `PUT /kyc/personal-info` as `nin` **only when type is NIN** (11 digits; Passport/Driver License numbers aren't stored — no backend field); the 3 uploads → `POST /media/upload` then `POST /kyc/documents` (`government_id`, `proof_of_income`, `passport_photo`); then `POST /kyc/submit`. Step 3 reads `GET /kyc/status` and derives the timeline from `status`. Every `/kyc/*` write needs `role` in the body.
