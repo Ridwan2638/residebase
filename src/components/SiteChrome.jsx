@@ -29,7 +29,7 @@ export const SiteHeader = ({ user }) => {
         </button>
       </div>
       {open && (
-        <div className="border-t border-neutral-200 bg-white px-5 pb-5 desktop:hidden">
+        <div className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-y border-neutral-200 bg-white px-5 pb-5 shadow-lg desktop:hidden">
           <nav className="flex flex-col py-2 text-sm">
             {navLinks.map(([l, h]) => <a key={h} href={h} onClick={() => setOpen(false)} className="py-3">{l}</a>)}
           </nav>
