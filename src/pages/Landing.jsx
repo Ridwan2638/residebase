@@ -4,6 +4,8 @@ import { ArrowRight, ArrowUpRight, Check, ChevronLeft, ChevronRight, MapPin, Plu
 import { useAuth } from "../lib/auth";
 import { homeFor } from "../lib/roles";
 import { SiteHeader, SiteFooter } from "../components/SiteChrome";
+import Reveal from "../components/Reveal";
+import JourneyBento from "../components/JourneyBento";
 import { SignUpArt, VerifyArt, FindArt, CheckArt, EscrowArt } from "../components/StepArt";
 import hero from "../assets/lagos-hero.jpg";
 import roleBuyer from "../assets/role-buyer.jpg";
@@ -12,66 +14,14 @@ import roleLandlord from "../assets/role-landlord.jpg";
 import roleSeller from "../assets/role-seller.jpg";
 import roleAgent from "../assets/role-agent.jpg";
 
-// Fades children up once they scroll into view.
-const Reveal = ({ children, delay = 0, className = "" }) => {
-  const ref = useRef(null);
-  const [seen, setSeen] = useState(false);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setSeen(true); io.disconnect(); } }, { threshold: 0.15 });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-  return <div ref={ref} style={{ "--d": `${delay}ms` }} className={`rb-reveal ${seen ? "is-in" : ""} ${className}`}>{children}</div>;
-};
-
-// Features grouped by what the person is actually trying to do, not by module name.
-const journey = [
-  {
-    n: "01", stage: "Find", line: "Stop refreshing listing sites.",
-    items: [
-      ["Saved properties", "Keep a shortlist and come back to it from any device."],
-      ["Compare", "Put price, size and location side by side before you call anyone."],
-      ["Listing alerts", "Tell us the area and budget once. We ping you when something fits."],
-    ],
-  },
-  {
-    n: "02", stage: "Check", line: "Know what you are buying before you pay.",
-    items: [
-      ["Title and legal documents", "Read the papers in the app and book a surveyor to confirm the boundaries."],
-      ["Inspections and tours", "Pick a slot, choose what gets inspected, and track every booking."],
-      ["Area safety", "See how the neighbourhood around a property looks before you commit."],
-      ["Verified identities", "Everyone completes KYC, buyers and sellers alike."],
-    ],
-  },
-  {
-    n: "03", stage: "Close", line: "Money moves only when conditions are met.",
-    items: [
-      ["Digital offers", "Make an offer, watch its status, withdraw it if you change your mind."],
-      ["Escrow", "Your deposit is held against clear conditions with a closing tracker."],
-      ["Co-ownership", "Buying with family or friends? Set the shares and agree the terms in-app."],
-      ["Legal advice", "Message a legal advisor directly at any point in the deal."],
-    ],
-  },
-  {
-    n: "04", stage: "Live", line: "And it keeps working after the keys change hands.",
-    items: [
-      ["Rent and wallet", "Pay rent, see receipts, top up your wallet."],
-      ["Maintenance", "Report a fault and follow it until it is fixed."],
-      ["Landlord tools", "Applications, cash flow, lease expiries and inspections in one dashboard."],
-      ["Agent tools", "Listings, clients, appointments and commissions."],
-    ],
-  },
-];
-
+// Photos are from Pexels (free licence): buyer 7489119, tenant 5711715, landlord 8293778, seller 7578896, agent 7937330.
 // Each role gets its own photo and a small illustrative card (sample data, not live figures).
 const roles = [
-  { id: "buyer", label: "Buyers", img: roleBuyer, alt: "New residential developments in Lagos at dusk", head: "Buy with the paperwork in front of you.", body: "Shortlist, inspect, offer and pay through escrow. Every document ends up in one closing package you can hand to your lawyer.", chip: ["Offer accepted", "3 Bed Duplex, Lekki", "Next: deposit into escrow"] },
-  { id: "tenant", label: "Tenants", img: roleTenant, alt: "Apartment blocks among trees in a Lagos neighbourhood", head: "Rent without chasing anyone.", body: "Apply online, pay rent, report repairs and message your landlord in the same place, long after move-in day.", chip: ["Rent due in 5 days", "2 Bed Flat, Yaba", "Pay from your wallet"] },
-  { id: "landlord", label: "Landlords", img: roleLandlord, alt: "A curved apartment tower against a bright sky", head: "See the whole portfolio at a glance.", body: "Review applications, watch cash flow, and get ahead of lease expiries instead of finding out the week before.", chip: ["Lease ends in 30 days", "Block B, Flat 4", "Send renewal offer"] },
-  { id: "seller", label: "Sellers", img: roleSeller, alt: "The Lagos waterfront and skyline", head: "Sell to verified buyers, close cleanly.", body: "Publish your listing with media and documents, answer offers, and follow the sale from accepted offer to sold.", chip: ["New offer received", "4 Bed Terrace, Victoria Island", "Verified buyer"] },
-  { id: "agent", label: "Agents", img: roleAgent, alt: "An aerial view of a busy Lagos street", head: "Run your book of business.", body: "Keep listings, clients and commissions in order so your time goes to closing, not admin.", chip: ["Viewing booked", "Saturday, 11:00", "Client: verified"] },
+  { id: "buyer", label: "Buyers", img: roleBuyer, alt: "A couple signing property documents with an adviser, moving boxes around them", head: "Buy with the paperwork in front of you.", body: "Shortlist, inspect, offer and pay through escrow. Every document ends up in one closing package you can hand to your lawyer.", chip: ["Offer accepted", "3 Bed Duplex, Lekki", "Next: deposit into escrow"] },
+  { id: "tenant", label: "Tenants", img: roleTenant, alt: "A woman sitting on her sofa at home, using her phone", head: "Rent without chasing anyone.", body: "Apply online, pay rent, report repairs and message your landlord in the same place, long after move-in day.", chip: ["Rent due in 5 days", "2 Bed Flat, Yaba", "Pay from your wallet"] },
+  { id: "landlord", label: "Landlords", img: roleLandlord, alt: "Keys on a house-shaped keyring being handed over with a handshake", head: "See the whole portfolio at a glance.", body: "Review applications, watch cash flow, and get ahead of lease expiries instead of finding out the week before.", chip: ["Lease ends in 30 days", "Block B, Flat 4", "Send renewal offer"] },
+  { id: "seller", chipRight: true, label: "Sellers", img: roleSeller, alt: "Two men shaking hands outside a house with a sold sign", head: "Sell to verified buyers, close cleanly.", body: "Publish your listing with media and documents, answer offers, and follow the sale from accepted offer to sold.", chip: ["Sale completed", "4 Bed Terrace, Victoria Island", "Verified buyer"] },
+  { id: "agent", label: "Agents", img: roleAgent, alt: "An agent showing a couple around a newly built home", head: "Run your book of business.", body: "Keep listings, clients and commissions in order so your time goes to closing, not admin.", chip: ["Viewing booked", "Saturday, 11:00", "Client: verified"] },
 ];
 
 const steps = [
@@ -122,10 +72,7 @@ const Landing = () => {
       {/* Hero */}
       <section className="mx-auto grid max-w-6xl gap-12 px-5 pb-16 pt-12 desktop:grid-cols-[1.15fr_1fr] desktop:items-center desktop:gap-16 desktop:pb-24 desktop:pt-20">
         <div>
-          <p className="rb-rise flex items-center gap-2 text-sm font-medium text-brand">
-            <span className="rb-pulse size-2 rounded-full bg-sun" /> Property, done properly
-          </p>
-          <h1 className="rb-rise mt-5 text-[2.6rem] font-extrabold leading-[1.05] tracking-tight tablet:text-6xl" style={{ "--d": "100ms" }}>
+          <h1 className="rb-rise text-[2.6rem] font-extrabold leading-[1.05] tracking-tight tablet:text-6xl" style={{ "--d": "100ms" }}>
             Buy, rent or sell without the{" "}
             <span className="relative whitespace-nowrap text-brand">
               runaround
@@ -179,27 +126,7 @@ const Landing = () => {
           <h2 className="text-3xl font-extrabold tracking-tight tablet:text-4xl">Built around what you are actually trying to do</h2>
           <p className="mt-4 text-neutral-600">A property deal has four stages. Residebase has something for each one, and they share the same account, documents and messages.</p>
         </Reveal>
-        <div className="mt-14 divide-y divide-neutral-200 border-y border-neutral-200">
-          {journey.map(({ n, stage, line, items }) => (
-            <Reveal key={n}>
-              <div className="grid gap-6 py-10 desktop:grid-cols-[18rem_1fr] desktop:gap-12">
-                <div>
-                  <span className="text-sm font-bold text-sun">{n}</span>
-                  <h3 className="mt-1 text-2xl font-extrabold text-brand">{stage}</h3>
-                  <p className="mt-2 text-sm text-neutral-600">{line}</p>
-                </div>
-                <ul className="grid gap-x-10 gap-y-6 tablet:grid-cols-2">
-                  {items.map(([t, d]) => (
-                    <li key={t}>
-                      <p className="font-semibold">{t}</p>
-                      <p className="mt-1 text-sm leading-relaxed text-neutral-600">{d}</p>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </Reveal>
-          ))}
-        </div>
+        <JourneyBento />
       </section>
 
       {/* Roles: auto-playing carousel. The progress bar's CSS animation drives the timing, so pausing stays in sync. */}
@@ -245,7 +172,7 @@ const Landing = () => {
                     <div className="overflow-hidden rounded-3xl">
                       <img src={r.img} alt={r.alt} loading="lazy" className={`aspect-[4/3] size-full object-cover ${on ? "rb-pan" : ""}`} />
                     </div>
-                    <div className={`absolute -bottom-5 left-4 w-60 rounded-2xl bg-white p-4 shadow-xl shadow-brand/15 tablet:-left-6 ${on ? "rb-drift" : ""}`}>
+                    <div className={`absolute w-60 rounded-2xl bg-white p-4 shadow-xl shadow-brand/15 ${r.chipRight ? "-bottom-16 right-4 tablet:-bottom-5 tablet:-right-4" : "-bottom-5 left-4 tablet:-left-6"} ${on ? "rb-drift" : ""}`}>
                       <p className="flex items-center gap-2 text-[11px] font-semibold text-brand"><span className="size-1.5 rounded-full bg-sun" />{r.chip[0]}</p>
                       <p className="mt-1 text-sm font-bold">{r.chip[1]}</p>
                       <p className="mt-0.5 text-xs text-neutral-500">{r.chip[2]}</p>
