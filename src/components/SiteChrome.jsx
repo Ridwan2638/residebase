@@ -48,7 +48,7 @@ export const SiteFooter = ({ user }) => (
     <div className="mx-auto grid max-w-6xl gap-10 px-5 py-12 tablet:grid-cols-[1.4fr_1fr_1fr]">
       <div>
         <img src={logoWhite} alt="Residebase" className="h-10 w-auto" />
-        <p className="mt-4 max-w-xs text-sm leading-relaxed opacity-80">Property, done properly. Verified people, escrow and every document in one place.</p>
+        <p className="mt-4 max-w-xs text-sm leading-relaxed opacity-80">Verified people, escrow and every document in one place.</p>
       </div>
       <nav aria-label="Explore" className="flex flex-col gap-2.5 text-sm">
         <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-white">Explore</p>
